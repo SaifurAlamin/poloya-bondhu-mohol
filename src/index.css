@@ -1,0 +1,92 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* Root */
+:root {
+  font-family: "DM Sans", "Hind Siliguri", sans-serif;
+  color: #172b26;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "DM Sans", "Hind Siliguri", sans-serif;
+}
+
+/* Language Fonts */
+.font-bangla {
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.font-english {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Interactive Elements */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Text Selection */
+::selection {
+  background: #c5f36b;
+  color: #17352b;
+}
+
+/* Common Layout */
+.section-padding {
+  @apply px-5 sm:px-8 lg:px-16 xl:px-24;
+}
+
+.container-custom {
+  @apply mx-auto max-w-[1440px];
+}
+
+/* Breaking News Ticker */
+.news-marquee {
+  animation: news-scroll 32s linear infinite;
+}
+
+.news-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes news-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .news-marquee {
+    animation: none;
+  }
+}
